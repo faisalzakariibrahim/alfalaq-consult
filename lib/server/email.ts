@@ -1,0 +1,61 @@
+import 'server-only'
+
+import { EMAIL } from '@/lib/site'
+import type { ContactEnv } from './env'
+import type { ContactInput } from './contact-schema'
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+/** Strip anything that could break out of a header line. */
+function headerSafe(value: string, max = 120): string {
+  return value.replace(/[\r\n\t\u0000-\u001F\u007F-\u009F]+/g, ' ').slice(0, max)
+}
+
+/**
+ * Sends a notification through Resend's HTTP API if RESEND_API_KEY is set.
+ * Never throws: the submission is already saved, so email is best effort.
+ */
+export async function notifyByEmail(env: ContactEnv, input: ContactInput): Promise<'sent' | 'skipped' | 'failed'> {
+  if (!env.resendApiKey) return 'skipped'
+  const rows: [string, string][] = [
+    ['Name', input.name],
+    ['Email', input.email],
+    ['Company', input.company ?? '-'],
+    ['Service', input.service],
+  ]
+  const html = `<!doctype html><html><body style="font-family:system-ui,sans-serif;color:#2B4A3A">
+<h2 style="color:#0E5C36;margin:0 0 16px">New inquiry from the website</h2>
+<table cellpadding="6" style="border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="color:#0E5C36;font-weight:600">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
+    .join('')}</table>
+<h3 style="color:#0E5C36">Project details</h3>
+<p style="white-space:pre-wrap">${escapeHtml(input.details)}</p>
+</body></html>`
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${input.details}`
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.resendApiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.resendFrom,
+        to: [EMAIL],
+        reply_to: input.email,
+        // Trusted text first; the visitor's name goes last and is cut short.
+        subject: headerSafe(`New website inquiry: ${input.service}, from ${Array.from(input.name).slice(0, 60).join('')}`),
+        html,
+        text,
+      }),
+      signal: AbortSignal.timeout(5000),
+    })
+    return res.ok ? 'sent' : 'failed'
+  } catch {
+    return 'failed'
+  }
+}

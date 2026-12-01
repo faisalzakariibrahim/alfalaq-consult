@@ -1,0 +1,29 @@
+import { BodyVideo } from '@/components/site/body-video'
+import { Footer } from '@/components/site/footer'
+import { Nav } from '@/components/site/nav'
+import { Contact, Facts, Hero, Includes, Process, Services, Why } from '@/components/site/sections'
+import { issueFormToken } from '@/lib/server/form-token'
+
+// Rendered per request: the CSP nonce and the contact form's signed timestamp are both per visit.
+export const dynamic = 'force-dynamic'
+
+export default function Home() {
+  const token = issueFormToken(process.env.CONTACT_FORM_SECRET?.trim())
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <BodyVideo>
+          <Facts />
+          <Services />
+          <Why />
+          <Process />
+          <Includes />
+          <Contact token={token} />
+        </BodyVideo>
+      </main>
+      <Footer />
+    </>
+  )
+}

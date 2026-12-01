@@ -1,0 +1,6 @@
+# TEST STUB ONLY. Stands in for the real pg_cron extension (not installable offline) so the
+# migration can run unchanged. It records jobs in cron.job; it does not run them.
+comment = 'test stub for pg_cron'
+default_version = '1.6'
+relocatable = false
+superuser = true

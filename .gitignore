@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# env files: every .env variant except the committed example
+.env*
+!.env.example
+.envrc
+
+# platform and CLI state (project refs, pooler URLs, linked project ids)
+.vercel
+supabase/.temp/
+supabase/.branches/
+
+# QA run output (server logs and the mock DB log can hold test secrets and request bodies)
+qa/*.log
