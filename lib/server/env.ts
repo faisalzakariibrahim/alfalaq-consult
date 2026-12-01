@@ -23,6 +23,20 @@ export function getContactEnv(): ContactEnv | null {
     formSecret,
     ipHashSalt,
     resendApiKey: process.env.RESEND_API_KEY?.trim() || undefined,
-    resendFrom: process.env.RESEND_FROM?.trim() || 'ALFALAQ CONSULT <onboarding@resend.dev>',
+    resendFrom: cleanSender(process.env.RESEND_FROM),
   }
+}
+
+const DEFAULT_SENDER = 'ALFALAQ CONSULT <onboarding@resend.dev>'
+const ADDRESS = '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+'
+const BARE_ADDRESS = new RegExp(`^${ADDRESS}$`)
+const NAMED_ADDRESS = new RegExp(`^[^<>"=]+ <${ADDRESS}>$`)
+
+/** Accepts `a@b.c` or `Name <a@b.c>`, strips pasted quotes, and falls back to the default sender. */
+function cleanSender(raw: string | undefined): string {
+  const v = (raw ?? '').trim().replace(/^['"`]+|['"`]+$/g, '').trim()
+  if (!v) return DEFAULT_SENDER
+  if (BARE_ADDRESS.test(v) || NAMED_ADDRESS.test(v)) return v
+  console.error('contact: RESEND_FROM is not a valid sender, using the default')
+  return DEFAULT_SENDER
 }
