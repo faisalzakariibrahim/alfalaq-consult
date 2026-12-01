@@ -54,8 +54,17 @@ export async function notifyByEmail(env: ContactEnv, input: ContactInput): Promi
       }),
       signal: AbortSignal.timeout(5000),
     })
-    return res.ok ? 'sent' : 'failed'
-  } catch {
+    if (res.ok) return 'sent'
+    // Log only Resend's status and error name; never the key, the body we sent, or visitor data.
+    let errName = 'unknown'
+    try {
+      const body = (await res.json()) as { name?: unknown }
+      if (typeof body?.name === 'string') errName = body.name.replace(/[^a-z_]/gi, '').slice(0, 40)
+    } catch {}
+    console.error(`contact: resend rejected status=${res.status} error=${errName}`)
+    return 'failed'
+  } catch (e) {
+    console.error(`contact: resend request failed (${e instanceof Error ? e.name : 'unknown'})`)
     return 'failed'
   }
 }
