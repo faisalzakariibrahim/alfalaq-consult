@@ -116,12 +116,14 @@ with sync_playwright() as p:
     print('form: 503 message shown')
     ctx.close()
 
-    # Reduced motion: hero video paused, Play button shown.
+    # Reduced motion: both videos paused; no pause button on the page.
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); page = ctx.new_page()
     page.goto(BASE + '/', wait_until='load'); page.wait_for_timeout(1500)
     paused = page.evaluate("[...document.querySelectorAll('video')].map(v => v.paused)")
-    label = page.locator('button[aria-label$="background video"]').inner_text()
-    print('reduced motion: videos paused =', paused, '| button =', label)
+    buttons = page.locator('button[aria-label$="background video"]').count()
+    if not all(paused): problems.append(f'reduced motion: videos still playing {paused}')
+    if buttons: problems.append('pause button still present')
+    print('reduced motion: videos paused =', paused, '| pause buttons =', buttons)
     ctx.close()
 
     # 404 + privacy render

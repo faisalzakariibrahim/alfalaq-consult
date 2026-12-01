@@ -32,14 +32,6 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      keyframes: {
-        daybreak: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
-        rise: { from: { opacity: '0', transform: 'translateY(18px)' }, to: { opacity: '1', transform: 'none' } },
-      },
-      animation: {
-        daybreak: 'daybreak 1.4s cubic-bezier(.65,0,.35,1) .2s both',
-        rise: 'rise .9s cubic-bezier(.2,.7,.2,1) 1.1s both',
-      },
     },
   },
   plugins: [animate],

@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin } from 'lucide-react'
 
-import { Horizon, SectionHead } from '@/components/site/brand'
+import { SectionHead } from '@/components/site/brand'
 import { HeroVideo } from '@/components/site/hero-video'
 import { ContactForm } from '@/components/site/contact-form'
 import { buttonVariants } from '@/components/ui/button-variants'
@@ -14,10 +14,7 @@ export function Hero() {
       <HeroVideo />
       <div className="relative z-10 mx-auto w-[min(1200px,92vw)] pb-24 pt-32 md:pb-20">
         <h1 className="max-w-[13ch] font-display text-[clamp(3rem,8vw,7rem)] leading-[0.98] text-white">Security you can build on.</h1>
-        <div className="mt-8 md:mt-10">
-          <Horizon light animate />
-        </div>
-        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="mt-10 grid md:mt-12 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <p className="max-w-[52ch] text-lg leading-relaxed text-white/85 md:text-xl">
             Alfalaq Consult locks down your systems and puts AI to work for your business. It’s run from Bayonne, NJ by a cybersecurity analyst who
             builds what he secures.

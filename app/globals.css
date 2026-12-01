@@ -41,5 +41,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-daybreak, .animate-rise { animation: none !important; }
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import { Horizon } from '@/components/site/brand'
 import { Footer } from '@/components/site/footer'
 import { Nav } from '@/components/site/nav'
 import { EMAIL } from '@/lib/site'
@@ -27,8 +26,7 @@ export default function PrivacyPage() {
     <>
       <Nav alwaysSolid />
       <main className="mx-auto w-[min(760px,92vw)] pb-28 pt-40 text-lg leading-relaxed text-ink">
-        <Horizon />
-        <h1 className="mt-8 font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] text-falaq">Privacy</h1>
+        <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] text-falaq">Privacy</h1>
         <p className="mt-4 text-base">Last updated {UPDATED}</p>
 
         <p className="mt-8">
