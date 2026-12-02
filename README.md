@@ -34,7 +34,7 @@ All of them are listed in `.env.example` with comments.
 | `SUPABASE_SERVICE_ROLE_KEY` | yes | Server only. Never give it a `NEXT_PUBLIC_` prefix. |
 | `CONTACT_FORM_SECRET` | yes | 32+ characters. Signs the form's timestamp. `openssl rand -base64 48` |
 | `IP_HASH_SALT` | yes | 16+ characters. Salts the IP hash used for rate limiting. `openssl rand -base64 32` |
-| `RESEND_API_KEY` | no | If set, each submission is emailed to alfalaqconsult@protonmail.com. |
+| `RESEND_API_KEY` | no | If set, each submission is emailed to info@alfalaqconsult.com. |
 | `RESEND_FROM` | no | Sender address on a domain you've verified in Resend. |
 | `TRUST_PROXY_HEADERS` | no | Off Vercel only. Set to `1` behind your own reverse proxy so the right-most `X-Forwarded-For` entry is used as the client IP. Without it, production off Vercel can't determine an IP and the form answers 400. |
 

@@ -4,7 +4,7 @@ ALFALAQ CONSULT is a security firm, so we take reports about this website seriou
 
 ## Reporting a vulnerability
 
-Email **alfalaqconsult@protonmail.com** with:
+Email **info@alfalaqconsult.com** with:
 
 - what you found and where (URL, endpoint or file)
 - steps to reproduce it

@@ -1,4 +1,4 @@
-export const EMAIL = 'alfalaqconsult@protonmail.com'
+export const EMAIL = 'info@alfalaqconsult.com'
 export const SITE_NAME = 'ALFALAQ CONSULT'
 export const SITE_TITLE = 'ALFALAQ CONSULT | Cybersecurity, AI and Automation'
 export const SITE_DESCRIPTION =
