@@ -27,9 +27,15 @@ function fail(status: number, code: string, message: string, fieldErrors?: Parti
   return reply(status, { ok: false, code, message, ...(fieldErrors ? { fieldErrors } : {}) })
 }
 
-/** Origins allowed to post. Production: NEXT_PUBLIC_SITE_URL (plus the Vercel preview URL on previews). Dev: localhost too. */
+/**
+ * Origins allowed to post. The canonical NEXT_PUBLIC_SITE_URL always counts; in production the
+ * project's own *.vercel.app URL is allowed too, so the form keeps working on the deployment URL
+ * after a custom domain becomes canonical. The Vercel preview URL is allowed on preview deploys.
+ * Dev: localhost too.
+ */
 function allowedOrigins(): Set<string> {
   const set = new Set<string>([siteUrl().origin])
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) set.add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
   if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) set.add(`https://${process.env.VERCEL_URL}`)
   return set
 }
