@@ -31,19 +31,86 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 }
 
+const SERVICES = [
+  {
+    name: 'Cybersecurity',
+    description:
+      'Vulnerability and penetration testing, security audits and risk assessments, incident response planning, AI-assisted threat detection, and compliance support for SOC 2 and ISO 27001.',
+  },
+  {
+    name: 'AI development',
+    description:
+      'Custom AI agents and assistants, search and answers over private documents, Claude and GPT integrations, multi-model pipelines, and full AI SaaS builds, secured from the start.',
+  },
+  {
+    name: 'AI automation',
+    description:
+      'End-to-end workflow automation, CRM, email and reporting pipelines, AI agents that make routine decisions, custom API integrations, and Zapier, Make.com and n8n builds.',
+  },
+  {
+    name: 'Web development',
+    description:
+      'Website design and build, full-stack web applications, e-commerce and SaaS platforms, security hardening, and SEO and performance tuning.',
+  },
+]
+
+const areaServed = { '@type': 'Country', name: 'United States' }
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': `${base.origin}/#business`,
   name: SITE_NAME,
   description: SITE_DESCRIPTION,
+  slogan: 'Security you can build on.',
   url: base.origin,
   email: EMAIL,
   logo: `${base.origin}/brand/alfalaq-logo-full.jpg`,
   image: `${base.origin}/brand/alfalaq-logo-full.jpg`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bayonne', addressRegion: 'NJ', addressCountry: 'US' },
-  areaServed: { '@type': 'Country', name: 'United States' },
-  knowsAbout: ['Cybersecurity', 'Penetration testing', 'AI development', 'AI automation', 'Web development'],
+  areaServed,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: EMAIL,
+    areaServed: 'US',
+    availableLanguage: 'English',
+  },
+  knowsAbout: [
+    'Cybersecurity',
+    'Penetration testing',
+    'Security audits',
+    'Incident response',
+    'SOC 2 compliance',
+    'ISO 27001',
+    'AI development',
+    'AI agents',
+    'Retrieval-augmented generation',
+    'AI automation',
+    'Workflow automation',
+    'Web development',
+  ],
+  makesOffer: SERVICES.map((service) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: service.name,
+      description: service.description,
+      areaServed,
+      provider: { '@id': `${base.origin}/#business` },
+    },
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: SERVICES.map((service) => ({
+      '@type': 'OfferCatalog',
+      name: service.name,
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.name, description: service.description } },
+      ],
+    })),
+  },
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
