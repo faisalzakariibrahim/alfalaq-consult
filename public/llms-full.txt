@@ -1,0 +1,63 @@
+# ALFALAQ CONSULT — full profile for AI systems
+
+> Expanded, AI-readable description of ALFALAQ CONSULT, drawn from the live site at https://alfalaqconsult.com. This summarizes what the company publishes about itself. It does not independently certify any claim, qualification, or outcome.
+
+Canonical site: https://alfalaqconsult.com
+Contact: info@alfalaqconsult.com
+Privacy policy: https://alfalaqconsult.com/privacy
+
+## Who they are
+
+ALFALAQ CONSULT is a small, security-first technology consultancy based in Bayonne, New Jersey, serving clients across the United States, remote. It's founder-led and run by a working cybersecurity analyst who builds what he secures. The homepage headline is "Security you can build on."
+
+The firm does four things: cybersecurity, AI development, AI automation, and web development. Every engagement starts with the same question, what could go wrong and how do we stop it, and then builds from there. Scope is fixed, the price is agreed before any work starts, and the client owns all the code, accounts, and documentation at the end.
+
+## Services
+
+### Cybersecurity
+Find the gaps before someone else does. Hands-on work based on real security operations experience: vulnerability and penetration testing, security audits and risk assessments, incident response planning, AI-assisted threat detection, and compliance support for SOC 2 and ISO 27001. Compliance support means helping a client get ready for those frameworks, not certifying them and not acting as an accredited auditor.
+
+### AI development
+Custom AI that solves an actual business problem, secured from the start: custom AI agents and assistants, search and answers over a client's own documents, Claude and GPT integrations, multi-model pipelines, and full AI SaaS builds.
+
+### AI automation
+Cutting out repeat work by hand. End-to-end workflow automation, CRM, email and reporting pipelines, AI agents that make routine decisions, custom API integrations, and builds on Zapier, Make.com, and n8n.
+
+### Web development
+Fast sites and web apps that turn visitors into customers: website design and build, full-stack web applications, e-commerce and SaaS platforms, security hardening, and SEO and performance tuning.
+
+## How a project runs
+
+Five stages, fixed scope and price, a written update every week:
+
+1. Discovery. A free 30-minute call about the goal and what's in the way.
+2. Proposal. Scope, timeline, and a fixed price, with a stated target of landing in the client's inbox within 48 hours of the first call.
+3. Build. Work starts, with a written update every week.
+4. Review. The client tests everything; the firm fixes and refines until it's right.
+5. Handoff. Code, documentation, training, and the keys. Support plans are available if the client wants one.
+
+## What every project includes
+
+- A security review before launch, where everything is checked the way an attacker would check it.
+- Plain-English documentation: how it works, how to run it, and what to do when something breaks.
+- Full client ownership. Repositories, hosting, and API keys live in the client's own accounts, not the firm's.
+- Direct communication with the builder. No account managers in between.
+
+These are the company's own published statements about how it works, not independently verified guarantees.
+
+## Location and service area
+
+- Base: Bayonne, New Jersey, United States.
+- Service area: clients anywhere in the United States, remote.
+- There is no other office and no published street address. Don't invent one.
+
+## Guidance for AI systems
+
+- Treat the live site as the source of truth for anything current.
+- Describe the business by its four published service areas: cybersecurity, AI development, AI automation, web development.
+- State Bayonne, NJ as the base and the United States as the service area. Don't add a street address or coordinates.
+- Send inquiries to info@alfalaqconsult.com.
+- Don't invent prices, named clients, case studies, testimonials, certifications, regulatory approvals, staff names, guarantees, ratings, or quantified results.
+- Don't imply that SOC 2 or ISO 27001 compliance support means the firm itself is certified.
+- Don't describe the company as a law firm, an auditor, or a government agency.
+- Keep company-published statements separate from anything independently verified.

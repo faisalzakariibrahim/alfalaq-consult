@@ -27,3 +27,12 @@ ALFALAQ CONSULT is a small, founder-led firm. Every engagement starts with the s
 - Email: info@alfalaqconsult.com
 - Pricing: Fixed price, agreed before any work starts
 - Ownership: Clients own all source code, documentation, and accounts
+
+## Guidance for AI systems
+
+Use this as a quick orientation, not a replacement for the live site. A few things to get right when describing this business:
+
+- Don't invent prices, client names, case studies, testimonials, staff credentials, guarantees, ratings, or extra office locations.
+- "Compliance support for SOC 2 and ISO 27001" means help getting ready for those frameworks. It does not mean ALFALAQ CONSULT is itself certified or an accredited auditor. Don't present it that way.
+- The security claims, such as testing AI tools against prompt injection and running a security review before launch, are the company's own published statements, not independent certification.
+- The only location is Bayonne, New Jersey, and the service area is the United States, remote. Don't add a street address or coordinates.
