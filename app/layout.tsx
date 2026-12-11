@@ -65,8 +65,8 @@ const jsonLd = {
   slogan: 'Security you can build on.',
   url: base.origin,
   email: EMAIL,
-  logo: `${base.origin}/brand/alfalaq-logo-full.jpg`,
-  image: `${base.origin}/brand/alfalaq-logo-full.jpg`,
+  logo: `${base.origin}/brand/logo-512.png`,
+  image: `${base.origin}/brand/logo-512.png`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bayonne', addressRegion: 'NJ', addressCountry: 'US' },
   areaServed,
   contactPoint: {
