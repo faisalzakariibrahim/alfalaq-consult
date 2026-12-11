@@ -8,13 +8,14 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-gloock)', 'Georgia', 'serif'],
         sans: ['var(--font-public-sans)', 'system-ui', 'sans-serif'],
+        wordmark: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
       },
       colors: {
         paper: '#FFFFFF',
-        mist: '#EEF5F0',
-        falaq: '#0E5C36',
-        signal: '#19A35B',
-        pine: '#062A18',
+        mist: '#F4F6F5',
+        falaq: '#0D3E26',
+        signal: '#00A86B',
+        pine: '#0B0C10',
         ink: '#2B4A3A',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

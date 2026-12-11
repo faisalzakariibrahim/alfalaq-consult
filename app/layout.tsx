@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 
-import { gloock, publicSans } from './fonts'
+import { gloock, montserrat, publicSans } from './fonts'
 import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0E5C36',
+  themeColor: '#0B0C10',
   colorScheme: 'light',
 }
 
@@ -116,7 +116,7 @@ const jsonLd = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
-    <html lang="en" className={`${gloock.variable} ${publicSans.variable}`}>
+    <html lang="en" className={`${gloock.variable} ${montserrat.variable} ${publicSans.variable}`}>
       <body>
         {children}
         <script

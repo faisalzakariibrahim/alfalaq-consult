@@ -28,8 +28,8 @@ export function Nav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
       <div className="mx-auto flex h-[72px] w-[min(1200px,92vw)] items-center justify-between">
         <Link href="/#top" className="flex items-center gap-3" aria-label="ALFALAQ CONSULT home">
           <LogoMark alt="ALFALAQ CONSULT logo" />
-          <span className={`font-display text-xl tracking-wide ${solid ? 'text-falaq' : 'text-white'}`}>
-            Alfalaq <span className={solid ? 'text-signal' : 'text-white/70'}>Consult</span>
+          <span className={`font-wordmark text-xl font-extrabold ${solid ? 'text-falaq' : 'text-white'}`}>
+            Alfalaq <span className={`font-normal ${solid ? 'text-signal' : 'text-white/70'}`}>Consult</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 text-[15px] font-medium md:flex">
@@ -49,9 +49,9 @@ export function Nav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
             </button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[80vw] max-w-sm bg-white">
-            <SheetTitle className="flex items-center gap-3 font-display text-2xl text-falaq">
+            <SheetTitle className="flex items-center gap-3 font-wordmark text-2xl font-extrabold text-falaq">
               <LogoMark />
-              Alfalaq Consult
+              <span>Alfalaq <span className="font-normal text-signal">Consult</span></span>
             </SheetTitle>
             <SheetDescription className="sr-only">Site navigation</SheetDescription>
             <nav aria-label="Mobile" className="mt-8 grid gap-5 text-lg font-medium text-ink">

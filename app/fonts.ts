@@ -10,6 +10,17 @@ export const gloock = localFont({
   fallback: ['Georgia', 'serif'],
 })
 
+// Montserrat for the brand wordmark only (headings keep Gloock).
+export const montserrat = localFont({
+  src: [
+    { path: './fonts/montserrat-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/montserrat-latin-800-normal.woff2', weight: '800', style: 'normal' },
+  ],
+  display: 'swap',
+  variable: '--font-montserrat',
+  fallback: ['system-ui', 'sans-serif'],
+})
+
 export const publicSans = localFont({
   src: [
     { path: './fonts/public-sans-latin-400-normal.woff2', weight: '400', style: 'normal' },

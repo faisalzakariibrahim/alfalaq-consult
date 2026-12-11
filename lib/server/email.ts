@@ -31,11 +31,11 @@ export async function notifyByEmail(env: ContactEnv, input: ContactInput): Promi
     ['Service', input.service],
   ]
   const html = `<!doctype html><html><body style="font-family:system-ui,sans-serif;color:#2B4A3A">
-<h2 style="color:#0E5C36;margin:0 0 16px">New inquiry from the website</h2>
+<h2 style="color:#0D3E26;margin:0 0 16px">New inquiry from the website</h2>
 <table cellpadding="6" style="border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="color:#0E5C36;font-weight:600">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="color:#0D3E26;font-weight:600">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
     .join('')}</table>
-<h3 style="color:#0E5C36">Project details</h3>
+<h3 style="color:#0D3E26">Project details</h3>
 <p style="white-space:pre-wrap">${escapeHtml(input.details)}</p>
 </body></html>`
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${input.details}`

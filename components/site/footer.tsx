@@ -11,8 +11,8 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <LogoMark />
-              <span className="font-display text-xl text-white">
-                Alfalaq <span className="text-signal">Consult</span>
+              <span className="font-wordmark text-xl font-extrabold text-white">
+                Alfalaq <span className="font-normal text-signal">Consult</span>
               </span>
             </div>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-signal">Secure · Automate · Innovate</p>
