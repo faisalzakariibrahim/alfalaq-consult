@@ -15,6 +15,7 @@ export function Footer() {
                 Alfalaq <span className="text-signal">Consult</span>
               </span>
             </div>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-signal">Secure · Automate · Innovate</p>
             <p className="mt-5 max-w-[36ch]">A security-first consultancy for cybersecurity, AI and automation, based in Bayonne, NJ.</p>
           </div>
           <div>
