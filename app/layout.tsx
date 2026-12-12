@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 
+import { Analytics } from '@vercel/analytics/next'
+
 import { gloock, montserrat, publicSans } from './fonts'
 import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
@@ -125,6 +127,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           // JSON.stringify output with "<" escaped cannot break out of the script element.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
+        <Analytics />
       </body>
     </html>
   )

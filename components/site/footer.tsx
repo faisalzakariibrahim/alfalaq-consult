@@ -23,7 +23,7 @@ export function Footer() {
             <ul className="mt-4 grid gap-2">
               {SERVICES.map((s) => (
                 <li key={s.name}>
-                  <Link href="/#services" className="hover:text-white">
+                  <Link href={`/services/${s.slug}`} className="hover:text-white">
                     {s.name}
                   </Link>
                 </li>

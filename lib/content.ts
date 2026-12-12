@@ -4,33 +4,52 @@ export const NAV = [
   { href: '/#services', label: 'Services' },
   { href: '/#why', label: 'Why us' },
   { href: '/#process', label: 'Process' },
+  { href: '/blog', label: 'Blog' },
   { href: '/#contact', label: 'Contact' },
 ]
 
-export const SERVICES: { icon: LucideIcon; name: string; lead: string; items: string[]; note?: string }[] = [
+export type Service = {
+  icon: LucideIcon
+  slug: string
+  name: string
+  lead: string
+  who: string
+  items: string[]
+  note?: string
+}
+
+export const SERVICES: Service[] = [
   {
     icon: ShieldCheck,
+    slug: 'cybersecurity',
     name: 'Cybersecurity',
     lead: 'Find the gaps before someone else does. Hands-on assessments, testing and monitoring based on real security operations work.',
+    who: 'For teams that need to know where they are exposed before an attacker does: founders handling customer data, startups heading into a SOC 2 or ISO 27001 process, or anyone who has never had a real security review.',
     items: ['Vulnerability and penetration testing', 'Security audits and risk assessments', 'Incident response planning', 'AI-assisted threat detection', 'Compliance support for SOC 2 and ISO 27001'],
   },
   {
     icon: Bot,
+    slug: 'ai-development',
     name: 'AI development',
     lead: 'Custom AI that solves an actual business problem. Assistants, agents and full AI products, secured from the start.',
+    who: 'For businesses with a concrete problem an AI tool could solve, not a science project. Teams that want an assistant, an agent, or a full product built and secured, with the code in their own hands.',
     items: ['Custom AI agents and assistants', 'Search and answers over your own documents', 'Claude and GPT integrations', 'Multi-model pipelines', 'Full AI SaaS builds'],
   },
   {
     icon: Workflow,
+    slug: 'ai-automation',
     name: 'AI automation',
     lead: 'Stop doing the same task by hand every day. We map how work moves through your business and automate the slow parts.',
+    who: 'For teams losing hours to repetitive manual work: copying data between tools, chasing updates, or running the same report every week.',
     items: ['End-to-end workflow automation', 'CRM, email and reporting pipelines', 'AI agents that make routine decisions', 'Custom API integrations', 'Zapier, Make.com and n8n builds'],
     note: 'Most requested',
   },
   {
     icon: Globe,
+    slug: 'web-development',
     name: 'Web development',
     lead: 'Fast sites and web apps that turn visitors into customers. Mobile-first, quick to load, and hardened before launch.',
+    who: 'For businesses that need a fast, secure site or web app that actually converts: a launch, a rebuild, or a product that has outgrown its current stack.',
     items: ['Website design and build', 'Full-stack web applications', 'E-commerce and SaaS platforms', 'Security hardening included', 'SEO and performance tuning'],
   },
 ]

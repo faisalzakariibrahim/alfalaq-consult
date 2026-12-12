@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Clock, Mail, MapPin } from 'lucide-react'
 
 import { SectionHead } from '@/components/site/brand'
@@ -83,12 +84,17 @@ export function Services() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#contact"
-                className="mt-7 inline-block font-semibold text-falaq underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
-              >
-                Get a quote for {s.name.toLowerCase()}
-              </a>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="font-semibold text-falaq underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+                >
+                  Learn more about {s.name.toLowerCase()}
+                </Link>
+                <a href="#contact" className="text-[15px] font-medium text-ink hover:text-signal">
+                  Get a quote
+                </a>
+              </div>
             </div>
           </article>
         ))}
