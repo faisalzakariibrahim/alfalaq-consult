@@ -1,7 +1,7 @@
 import { BodyVideo } from '@/components/site/body-video'
 import { Footer } from '@/components/site/footer'
 import { Nav } from '@/components/site/nav'
-import { Contact, Facts, Hero, Includes, Process, Services, Why } from '@/components/site/sections'
+import { Contact, Facts, Hero, Includes, Process, Services, Why, Work } from '@/components/site/sections'
 import { issueFormToken } from '@/lib/server/form-token'
 
 // Rendered per request: the CSP nonce and the contact form's signed timestamp are both per visit.
@@ -18,6 +18,7 @@ export default function Home() {
           <Facts />
           <Services />
           <Why />
+          <Work />
           <Process />
           <Includes />
           <Contact token={token} />

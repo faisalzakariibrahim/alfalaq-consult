@@ -6,6 +6,7 @@ import { HeroVideo } from '@/components/site/hero-video'
 import { ContactForm } from '@/components/site/contact-form'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { FACTS, INCLUDES, SERVICES, STEPS, WHY } from '@/lib/content'
+import { PROJECTS } from '@/lib/work'
 import { EMAIL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -115,6 +116,45 @@ export function Why() {
             <p className="mt-3 max-w-[48ch] leading-relaxed text-ink">{w.body}</p>
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+
+export function Work() {
+  const featured = PROJECTS.slice(0, 3)
+  return (
+    <section id="work" className="mx-auto w-[min(1200px,92vw)] pb-24 pt-8 md:pb-32">
+      <SectionHead
+        title="Things I’ve built."
+        intro="A sample of the products off the workbench. The same hands that would build yours."
+      />
+      <div className="grid gap-6 md:grid-cols-3">
+        {featured.map((p) => (
+          <Link
+            key={p.slug}
+            href="/work"
+            className="group flex flex-col rounded-2xl border border-falaq/15 p-7 transition-colors hover:border-signal"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-signal">{p.category}</span>
+              {p.status && (
+                <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-medium text-ink">{p.status}</span>
+              )}
+            </div>
+            <h3 className="mt-3 font-display text-2xl text-falaq">{p.name}</h3>
+            <p className="mt-1.5 font-medium text-falaq/80">{p.tagline}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{p.summary}</p>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-10">
+        <Link
+          href="/work"
+          className="font-semibold text-falaq underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
+        >
+          See all work
+        </Link>
       </div>
     </section>
   )
