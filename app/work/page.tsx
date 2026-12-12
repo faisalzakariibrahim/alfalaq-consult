@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { headers } from 'next/headers'
-import { ArrowUpRight } from 'lucide-react'
 
 import { Footer } from '@/components/site/footer'
 import { Nav } from '@/components/site/nav'
@@ -27,20 +26,6 @@ function StackChips({ stack }: { stack: string[] }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-function ProjectLink({ p }: { p: Project }) {
-  return (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-falaq underline decoration-signal decoration-2 underline-offset-4 hover:text-signal"
-    >
-      {p.linkLabel}
-      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-    </a>
   )
 }
 
@@ -105,7 +90,6 @@ export default async function WorkPage() {
             <div>
               <p className="text-ink">{featured.summary}</p>
               <StackChips stack={featured.stack} />
-              <ProjectLink p={featured} />
             </div>
           </div>
         </article>
@@ -123,7 +107,6 @@ export default async function WorkPage() {
               <p className="mt-4 text-[15px] leading-relaxed text-ink">{p.summary}</p>
               <div className="mt-auto">
                 <StackChips stack={p.stack} />
-                <ProjectLink p={p} />
               </div>
             </article>
           ))}
