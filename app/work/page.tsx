@@ -89,7 +89,7 @@ export default async function WorkPage() {
         <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] text-falaq">Work</h1>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink">
           Products I’ve designed and built — security tools, AI apps and automation, from iOS to
-          the web. Real systems, shipped and in use, not slideware.
+          the web. Early-stage, but real working systems, not slideware.
         </p>
 
         {/* featured */}
