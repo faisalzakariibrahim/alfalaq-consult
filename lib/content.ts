@@ -2,6 +2,7 @@ import { Bot, Globe, ShieldCheck, Workflow, type LucideIcon } from 'lucide-react
 
 export const NAV = [
   { href: '/#services', label: 'Services' },
+  { href: '/work', label: 'Work' },
   { href: '/#why', label: 'Why us' },
   { href: '/#process', label: 'Process' },
   { href: '/blog', label: 'Blog' },
