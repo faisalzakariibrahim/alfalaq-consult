@@ -6,7 +6,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SiteChrome } from '@/components/site/site-chrome'
 
 import { gloock, montserrat, publicSans } from './fonts'
-import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
+import { EMAIL, SITE_BUSINESS_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
 
 const base = siteUrl()
@@ -65,7 +65,7 @@ const jsonLd = {
   '@type': 'ProfessionalService',
   '@id': `${base.origin}/#business`,
   name: SITE_NAME,
-  description: SITE_DESCRIPTION,
+  description: SITE_BUSINESS_DESCRIPTION,
   slogan: 'Security you can build on.',
   url: base.origin,
   email: EMAIL,
