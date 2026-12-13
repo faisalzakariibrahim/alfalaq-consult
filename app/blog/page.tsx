@@ -16,7 +16,7 @@ export default async function BlogIndex() {
   return (
     <>
       <Nav alwaysSolid />
-      <main className="mx-auto w-[min(820px,92vw)] pb-28 pt-36">
+      <main id="main-content" className="mx-auto w-[min(820px,92vw)] pb-28 pt-36">
         <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] text-falaq">Blog</h1>
         <p className="mt-4 max-w-[56ch] text-lg text-ink">
           Practical notes on cybersecurity, AI and automation. No fluff.

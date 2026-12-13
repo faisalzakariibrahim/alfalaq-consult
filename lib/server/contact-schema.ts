@@ -18,6 +18,18 @@ function field(clean: (s: string) => string, label: string, inner: z.ZodType<str
     .pipe(inner)
 }
 
+/** Optional attribution value: cleaned, capped, empty becomes undefined. */
+const utmField = () =>
+  z
+    .string()
+    .max(300)
+    .optional()
+    .transform((v) => {
+      if (!v) return undefined
+      const c = cleanLine(v).slice(0, 200)
+      return c || undefined
+    })
+
 export const contactSchema = z.strictObject({
   name: field(
     cleanLine,
@@ -52,6 +64,21 @@ export const contactSchema = z.strictObject({
       .min(LIMITS.details.min, { error: `Please add a bit more detail (at least ${LIMITS.details.min} characters).` })
       .max(LIMITS.details.max, { error: `Please keep project details under ${LIMITS.details.max} characters.` }),
   ),
+  // Attribution, captured client-side from the URL and referrer. All optional.
+  utm_source: utmField(),
+  utm_medium: utmField(),
+  utm_campaign: utmField(),
+  utm_term: utmField(),
+  utm_content: utmField(),
+  referrer: z
+    .string()
+    .max(600)
+    .optional()
+    .transform((v) => {
+      if (!v) return undefined
+      const c = cleanLine(v).slice(0, 500)
+      return c || undefined
+    }),
   // Honeypot. Accepted here on purpose and checked only after the token is verified,
   // so its response can't be told apart from a real success.
   [HONEYPOT_FIELD]: z.string().max(500).optional(),

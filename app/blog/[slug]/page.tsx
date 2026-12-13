@@ -47,7 +47,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   return (
     <>
       <Nav alwaysSolid />
-      <main className="mx-auto w-[min(760px,92vw)] pb-28 pt-36">
+      <main id="main-content" className="mx-auto w-[min(760px,92vw)] pb-28 pt-36">
         <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-falaq">
           <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" /> All posts
         </Link>

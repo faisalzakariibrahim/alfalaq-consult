@@ -60,7 +60,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Nav alwaysSolid />
-      <main className="pb-28 pt-36">
+      <main id="main-content" className="pb-28 pt-36">
         {/* hero */}
         <section className="mx-auto w-[min(880px,92vw)]">
           <Link href="/#services" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-falaq">

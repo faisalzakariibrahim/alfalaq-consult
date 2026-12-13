@@ -76,6 +76,33 @@ export const INCLUDES = [
   { title: 'Full ownership', body: 'Repos, hosting and API keys live in your accounts, not ours.' },
 ]
 
+export const FAQ = [
+  {
+    q: 'How much does a project cost?',
+    a: 'Every project is a fixed price, agreed before any work starts. After a free 30-minute call, you get a written proposal with scope, timeline and price within 48 hours.',
+  },
+  {
+    q: 'How soon can you start?',
+    a: 'Usually within a week or two of agreeing scope. The proposal gives you a real timeline, and work starts once you’re happy with it.',
+  },
+  {
+    q: 'Do I own the code and the accounts?',
+    a: 'Yes. Source code, documentation, hosting and API keys all live in your own accounts from day one. No lock-in, nothing held back.',
+  },
+  {
+    q: 'Do you work with clients outside New Jersey?',
+    a: 'Yes. The firm is run from Bayonne, NJ, and works with clients anywhere in the US, remotely.',
+  },
+  {
+    q: 'Is security really included, or is it an add-on?',
+    a: 'Included. Every build gets a review before launch, checked the way an attacker would check it. That’s the whole point of the firm.',
+  },
+  {
+    q: 'What if I just need advice, not a full build?',
+    a: 'That’s fine. Book the free call and we’ll talk it through. If a quick pointer solves it, you haven’t lost anything.',
+  },
+]
+
 export const FACTS = [
   ['48 hours', 'from first call to a written proposal'],
   ['Fixed price', 'agreed before any work starts'],

@@ -69,7 +69,7 @@ export default async function WorkPage() {
   return (
     <>
       <Nav alwaysSolid />
-      <main className="mx-auto w-[min(1040px,92vw)] pb-28 pt-36">
+      <main id="main-content" className="mx-auto w-[min(1040px,92vw)] pb-28 pt-36">
         {/* hero */}
         <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] text-falaq">Work</h1>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink">

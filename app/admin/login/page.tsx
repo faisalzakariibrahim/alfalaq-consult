@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { PasswordInput } from '@/components/site/password-input'
+
 export const metadata: Metadata = {
   title: 'Admin',
   robots: { index: false, follow: false },
@@ -22,14 +24,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <label htmlFor="password" className="text-sm font-medium text-falaq">
             Password
           </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            className="h-11 rounded-lg border border-falaq/20 px-3 text-ink outline-none focus:border-signal"
-          />
+          <PasswordInput />
           {message && <p className="text-sm text-red-600">{message}</p>}
           <button
             type="submit"

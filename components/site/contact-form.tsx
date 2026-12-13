@@ -24,10 +24,35 @@ export function ContactForm({ token }: { token: string }) {
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({})
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLParagraphElement>(null)
+  const attributionRef = useRef<Record<string, string>>({})
 
   // The submit button stays disabled until JavaScript has loaded. Without JS the
   // visible email address is the way to get in touch (see the <noscript> note).
-  useEffect(() => setReady(true), [])
+  // Also capture attribution once: UTM tags from this URL (or the first one seen
+  // this session, kept in sessionStorage), plus an off-site referrer.
+  useEffect(() => {
+    setReady(true)
+    try {
+      const KEY = 'alfalaq_attribution'
+      const sp = new URLSearchParams(window.location.search)
+      const data: Record<string, string> = {}
+      for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+        const v = sp.get(k)
+        if (v) data[k] = v.slice(0, 200)
+      }
+      if (Object.keys(data).length === 0) {
+        const saved = sessionStorage.getItem(KEY)
+        if (saved) Object.assign(data, JSON.parse(saved) as Record<string, string>)
+      }
+      if (!data.referrer && document.referrer && !document.referrer.startsWith(window.location.origin)) {
+        data.referrer = document.referrer.slice(0, 500)
+      }
+      if (Object.keys(data).length > 0) sessionStorage.setItem(KEY, JSON.stringify(data))
+      attributionRef.current = data
+    } catch {
+      // Private mode or blocked storage: attribution is best-effort.
+    }
+  }, [])
 
   useEffect(() => {
     if (status.kind === 'sent' || status.kind === 'error') statusRef.current?.focus()
@@ -45,6 +70,7 @@ export function ContactForm({ token }: { token: string }) {
       details: String(f.get('details') ?? ''),
       [HONEYPOT_FIELD]: String(f.get(HONEYPOT_FIELD) ?? ''),
       token,
+      ...attributionRef.current,
     }
     setErrors({})
     setStatus({ kind: 'sending' })

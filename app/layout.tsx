@@ -3,6 +3,8 @@ import { headers } from 'next/headers'
 
 import { Analytics } from '@vercel/analytics/next'
 
+import { SiteChrome } from '@/components/site/site-chrome'
+
 import { gloock, montserrat, publicSans } from './fonts'
 import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
@@ -120,7 +122,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${gloock.variable} ${montserrat.variable} ${publicSans.variable}`}>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only z-[60] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-md focus:bg-falaq focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         {children}
+        <SiteChrome />
         <script
           type="application/ld+json"
           nonce={nonce}

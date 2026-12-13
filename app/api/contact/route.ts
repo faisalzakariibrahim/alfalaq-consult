@@ -163,6 +163,12 @@ export async function POST(req: NextRequest) {
       p_ip_limit: RATE_LIMIT.max,
       p_global_limit: RATE_LIMIT.globalMax,
       p_window_seconds: RATE_LIMIT.windowSeconds,
+      p_utm_source: input.utm_source ?? null,
+      p_utm_medium: input.utm_medium ?? null,
+      p_utm_campaign: input.utm_campaign ?? null,
+      p_utm_term: input.utm_term ?? null,
+      p_utm_content: input.utm_content ?? null,
+      p_referrer: input.referrer ?? null,
     })
     if (rpcError) {
       console.error('contact: submit failed', rpcError.code ?? 'unknown')

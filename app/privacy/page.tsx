@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const UPDATED = 'November 30, 2026'
+const UPDATED = 'December 12, 2026'
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-14 font-display text-3xl text-falaq">{children}</h2>
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Nav alwaysSolid />
-      <main className="mx-auto w-[min(760px,92vw)] pb-28 pt-40 text-lg leading-relaxed text-ink">
+      <main id="main-content" className="mx-auto w-[min(760px,92vw)] pb-28 pt-40 text-lg leading-relaxed text-ink">
         <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] text-falaq">Privacy</h1>
         <p className="mt-4 text-base">Last updated {UPDATED}</p>
 
@@ -42,6 +42,10 @@ export default function PrivacyPage() {
           <li>your company name, if you give one</li>
           <li>the service you picked</li>
           <li>the project details you wrote</li>
+          <li>
+            basic attribution: if you arrive from a link that carries campaign tags (UTM parameters) we store those, and if another
+            website sent you we store that address (the referrer), so we know which effort brought you here
+          </li>
         </ul>
         <p className="mt-4">
           To limit how many messages can be sent from one connection, we also keep a keyed hash of your IP address (for IPv6, of its
@@ -56,7 +60,8 @@ export default function PrivacyPage() {
         <H2>Why we collect it</H2>
         <p className="mt-4">
           Your message and contact details are there so we can answer your inquiry and, if we work together, set up the project. The IP hash is
-          only used to limit how many messages one connection can send in an hour, which keeps spam out.
+          only used to limit how many messages one connection can send in an hour, which keeps spam out. The attribution is only used to
+          see which of our own efforts bring inquiries; it isn&apos;t shared or used to track you across other sites.
         </p>
         <p className="mt-4">We don’t sell your information, share it for advertising, or add you to a mailing list.</p>
 

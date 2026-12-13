@@ -1,11 +1,13 @@
 import Link from 'next/link'
-import { Clock, Mail, MapPin } from 'lucide-react'
+import { headers } from 'next/headers'
+import { Clock, Mail, MapPin, Plus } from 'lucide-react'
 
 import { SectionHead } from '@/components/site/brand'
+import { CopyButton } from '@/components/site/copy-button'
 import { HeroVideo } from '@/components/site/hero-video'
 import { ContactForm } from '@/components/site/contact-form'
 import { buttonVariants } from '@/components/ui/button-variants'
-import { FACTS, INCLUDES, SERVICES, STEPS, WHY } from '@/lib/content'
+import { FACTS, FAQ, INCLUDES, SERVICES, STEPS, WHY } from '@/lib/content'
 import { PROJECTS } from '@/lib/work'
 import { EMAIL } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -15,8 +17,8 @@ export function Hero() {
     <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden bg-pine">
       <HeroVideo />
       <div className="relative z-10 mx-auto w-[min(1200px,92vw)] pb-24 pt-32 md:pb-20">
-        <h1 className="max-w-[13ch] font-display text-[clamp(3rem,8vw,7rem)] leading-[0.98] text-white">Security you can build on.</h1>
-        <div className="mt-10 grid md:mt-12 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <h1 className="hero-rise max-w-[13ch] font-display text-[clamp(3rem,8vw,7rem)] leading-[0.98] text-white">Security you can build on.</h1>
+        <div className="hero-rise-2 mt-10 grid md:mt-12 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <p className="max-w-[52ch] text-lg leading-relaxed text-white/85 md:text-xl">
             Alfalaq Consult locks down your systems and puts AI to work for your business. It’s run from Bayonne, NJ by a cybersecurity analyst who
             builds what he secures.
@@ -160,6 +162,40 @@ export function Work() {
   )
 }
 
+export async function Faq() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
+  return (
+    <section id="faq" className="mx-auto w-[min(1200px,92vw)] pb-24 pt-8 md:pb-32">
+      <SectionHead title="Questions, answered." intro="The things people usually ask before the first call." />
+      <div className="mx-auto max-w-[780px] divide-y divide-falaq/15 border-y border-falaq/15">
+        {FAQ.map((f) => (
+          <details key={f.q} className="group py-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl text-falaq [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Plus className="h-5 w-5 shrink-0 text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+            </summary>
+            <p className="mt-3 max-w-[64ch] leading-relaxed text-ink">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+    </section>
+  )
+}
+
 export function Process() {
   return (
     <section id="process" className="bg-mist/60 py-24 md:py-32">
@@ -205,11 +241,12 @@ export function Contact({ token }: { token: string }) {
             Book a free 30-minute discovery call. No pitch and no pressure, just an honest look at your problem and whether we’re the right fit.
           </p>
           <ul className="mt-10 grid gap-4 text-ink">
-            <li className="flex items-center gap-3">
+            <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Mail className="h-5 w-5 text-signal" aria-hidden="true" />
               <a href={`mailto:${EMAIL}`} className="font-medium text-falaq underline decoration-signal underline-offset-4">
                 {EMAIL}
               </a>
+              <CopyButton value={EMAIL} label="Copy" />
             </li>
             <li className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-signal" aria-hidden="true" />

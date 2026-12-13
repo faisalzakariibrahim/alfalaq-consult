@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
+import { AdminSignout } from '@/components/site/admin-signout'
+import { CopyButton } from '@/components/site/copy-button'
 import { ADMIN_COOKIE, adminConfigured, verifyToken } from '@/lib/server/admin'
 import { getContactEnv } from '@/lib/server/env'
 import { getSupabaseAdmin } from '@/lib/server/supabase'
@@ -17,6 +19,9 @@ type Lead = {
   company: string | null
   service: string | null
   details: string | null
+  utm_source: string | null
+  utm_campaign: string | null
+  referrer: string | null
 }
 
 function fmt(iso: string): string {
@@ -25,6 +30,18 @@ function fmt(iso: string): string {
   } catch {
     return iso
   }
+}
+
+function source(l: Lead): string {
+  if (l.utm_source) return l.utm_campaign ? `${l.utm_source} / ${l.utm_campaign}` : l.utm_source
+  if (l.referrer) {
+    try {
+      return new URL(l.referrer).hostname.replace(/^www\./, '')
+    } catch {
+      return l.referrer
+    }
+  }
+  return 'Direct'
 }
 
 export default async function AdminPage() {
@@ -40,7 +57,7 @@ export default async function AdminPage() {
     const sb = getSupabaseAdmin(env)
     const res = await sb
       .from('contact_submissions')
-      .select('id,created_at,name,email,company,service,details')
+      .select('id,created_at,name,email,company,service,details,utm_source,utm_campaign,referrer')
       .order('created_at', { ascending: false })
       .limit(500)
     if (res.error) error = res.error.message
@@ -55,11 +72,7 @@ export default async function AdminPage() {
             <h1 className="font-display text-3xl text-falaq">Leads</h1>
             <p className="mt-1 text-sm text-ink">{leads.length} submission{leads.length === 1 ? '' : 's'}</p>
           </div>
-          <form method="POST" action="/api/admin/logout">
-            <button className="h-10 rounded-full border border-falaq/20 px-5 text-sm font-medium text-falaq hover:border-signal">
-              Sign out
-            </button>
-          </form>
+          <AdminSignout />
         </div>
 
         {error && <p className="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
@@ -73,6 +86,7 @@ export default async function AdminPage() {
                 <th className="px-4 py-3 font-semibold">Email</th>
                 <th className="px-4 py-3 font-semibold">Company</th>
                 <th className="px-4 py-3 font-semibold">Service</th>
+                <th className="px-4 py-3 font-semibold">Source</th>
                 <th className="px-4 py-3 font-semibold">Details</th>
               </tr>
             </thead>
@@ -83,13 +97,17 @@ export default async function AdminPage() {
                   <td className="whitespace-nowrap px-4 py-3 font-medium text-falaq">{l.name}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-ink">
                     {l.email ? (
-                      <a href={`mailto:${l.email}`} className="text-falaq underline decoration-signal underline-offset-2">
-                        {l.email}
-                      </a>
+                      <span className="flex items-center gap-2">
+                        <a href={`mailto:${l.email}`} className="text-falaq underline decoration-signal underline-offset-2">
+                          {l.email}
+                        </a>
+                        <CopyButton value={l.email} label="" />
+                      </span>
                     ) : null}
                   </td>
                   <td className="px-4 py-3 text-ink">{l.company}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-ink">{l.service}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-ink">{source(l)}</td>
                   <td className="px-4 py-3 text-ink">
                     <span className="block max-w-[340px] whitespace-pre-wrap">{l.details}</span>
                   </td>
@@ -97,7 +115,7 @@ export default async function AdminPage() {
               ))}
               {leads.length === 0 && !error && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-ink">
+                  <td colSpan={7} className="px-4 py-10 text-center text-ink">
                     No submissions yet.
                   </td>
                 </tr>
