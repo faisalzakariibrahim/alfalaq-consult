@@ -39,7 +39,7 @@ export function Nav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
             </Link>
           ))}
           <Button asChild className="h-10 rounded-full bg-signal px-5 text-white hover:bg-falaq">
-            <Link href="/#contact">Book a free call</Link>
+            <Link href="/book">Book a free call</Link>
           </Button>
         </nav>
         <Sheet>
@@ -64,7 +64,7 @@ export function Nav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
               ))}
               <SheetClose asChild>
                 <Button asChild className="mt-2 h-12 rounded-full bg-falaq text-white hover:bg-pine">
-                  <Link href="/#contact">Book a free call</Link>
+                  <Link href="/book">Book a free call</Link>
                 </Button>
               </SheetClose>
             </nav>

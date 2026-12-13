@@ -1,5 +1,9 @@
 export const EMAIL = 'info@alfalaqconsult.com'
 export const SITE_NAME = 'ALFALAQ CONSULT'
+
+// Cal.com booking link, e.g. 'https://cal.com/faisal/intro-call'. Leave empty
+// and the /book page shows an email fallback instead of the scheduler.
+export const BOOKING_URL = ''
 export const SITE_TITLE = 'ALFALAQ CONSULT | Cybersecurity, AI and Automation'
 export const SITE_DESCRIPTION =
   'ALFALAQ CONSULT is a security-first technology consultancy in Bayonne, NJ: cybersecurity, AI development, AI automation and web development.'

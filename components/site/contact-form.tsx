@@ -87,7 +87,10 @@ export function ContactForm({ token }: { token: string }) {
         data = null
       }
       if (res.ok && data?.ok) {
+        // Full navigation to a dedicated page so Google Ads / GA can count the
+        // conversion on a page load. The lead is already stored server-side.
         setStatus({ kind: 'sent', message: data.message })
+        window.location.assign('/thank-you')
         formRef.current?.reset()
         return
       }

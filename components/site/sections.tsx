@@ -24,7 +24,7 @@ export function Hero() {
             builds what he secures.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#contact" className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full bg-signal px-7 text-base text-white hover:bg-white hover:text-falaq')}>
+            <a href="/book" className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full bg-signal px-7 text-base text-white hover:bg-white hover:text-falaq')}>
               Book a free call
             </a>
             <a

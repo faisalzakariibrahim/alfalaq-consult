@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               Book a free 30-minute discovery call. Scope, timeline and a fixed price within 48 hours.
             </p>
             <Link
-              href="/#contact"
+              href="/book"
               className="mt-8 inline-flex h-12 items-center rounded-full bg-signal px-7 font-semibold text-white transition-colors hover:bg-white hover:text-falaq"
             >
               Book a free call

@@ -63,7 +63,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <div className="mt-16 rounded-2xl bg-pine px-8 py-10 text-center">
           <p className="font-display text-2xl text-white">Have a project in mind?</p>
           <Link
-            href="/#contact"
+            href="/book"
             className="mt-6 inline-flex h-12 items-center rounded-full bg-signal px-7 font-semibold text-white transition-colors hover:bg-white hover:text-falaq"
           >
             Book a free call
