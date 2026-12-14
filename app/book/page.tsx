@@ -2,9 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 
+import { CalEmbed } from '@/components/site/cal-embed'
 import { Footer } from '@/components/site/footer'
 import { Nav } from '@/components/site/nav'
 import { BOOKING_URL, EMAIL } from '@/lib/site'
+
+// "alfalaqconsult/intro-call" from the full booking URL, for the Cal embed.
+const calLink = BOOKING_URL.replace(/^https?:\/\/(app\.)?cal\.com\//, '')
 
 export const metadata: Metadata = {
   title: 'Book a call',
@@ -24,14 +28,23 @@ export default function BookPage() {
         </p>
 
         {BOOKING_URL ? (
-          <div className="mt-10 overflow-hidden rounded-2xl border border-falaq/15">
-            <iframe
-              src={BOOKING_URL}
-              title="Book a call with Alfalaq Consult"
-              loading="lazy"
-              className="h-[720px] w-full"
-            />
-          </div>
+          <>
+            <div className="mt-10 overflow-hidden rounded-2xl border border-falaq/15 bg-white p-2 md:p-4">
+              <CalEmbed calLink={calLink} />
+            </div>
+            <p className="mt-4 text-sm text-ink">
+              Calendar not loading?{' '}
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-falaq underline decoration-signal underline-offset-4"
+              >
+                Open it on Cal.com
+              </a>
+              .
+            </p>
+          </>
         ) : (
           <div className="mt-10 rounded-2xl border border-falaq/15 bg-mist/60 p-8">
             <h2 className="font-display text-2xl text-falaq">Scheduling is almost ready</h2>

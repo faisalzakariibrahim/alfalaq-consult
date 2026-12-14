@@ -26,7 +26,7 @@ export function middleware(request: NextRequest) {
     `img-src 'self' data: blob:`,
     `media-src 'self'`,
     `font-src 'self'`,
-    `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+    `connect-src 'self' https://cal.com https://app.cal.com${isDev ? ' ws: wss:' : ''}`,
     `frame-src 'self' https://cal.com https://app.cal.com`,
     `worker-src 'self'`,
     `manifest-src 'self'`,
