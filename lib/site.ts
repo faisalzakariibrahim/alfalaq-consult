@@ -1,4 +1,6 @@
 export const EMAIL = 'info@alfalaqconsult.com'
+export const PHONE = '(646) 916-3148'
+export const PHONE_E164 = '+16469163148'
 export const SITE_NAME = 'ALFALAQ CONSULT'
 
 // Cal.com booking link. Leave empty and the /book page shows an email fallback

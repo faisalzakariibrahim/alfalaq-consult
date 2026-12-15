@@ -6,7 +6,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SiteChrome } from '@/components/site/site-chrome'
 
 import { gloock, montserrat, publicSans } from './fonts'
-import { EMAIL, SITE_BUSINESS_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
+import { EMAIL, PHONE_E164, SITE_BUSINESS_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
 
 const base = siteUrl()
@@ -69,14 +69,17 @@ const jsonLd = {
   slogan: 'Security you can build on.',
   url: base.origin,
   email: EMAIL,
+  telephone: PHONE_E164,
   logo: `${base.origin}/brand/logo-512.png`,
   image: `${base.origin}/brand/logo-512.png`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bayonne', addressRegion: 'NJ', addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 40.6687, longitude: -74.1143 },
   areaServed,
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: EMAIL,
+    telephone: PHONE_E164,
     areaServed: 'US',
     availableLanguage: 'English',
   },

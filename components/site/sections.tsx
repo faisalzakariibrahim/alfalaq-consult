@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { headers } from 'next/headers'
-import { Clock, Mail, MapPin, Plus } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, Plus } from 'lucide-react'
 
 import { SectionHead } from '@/components/site/brand'
 import { CopyButton } from '@/components/site/copy-button'
@@ -9,7 +9,7 @@ import { ContactForm } from '@/components/site/contact-form'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { FACTS, FAQ, INCLUDES, SERVICES, STEPS, WHY } from '@/lib/content'
 import { PROJECTS } from '@/lib/work'
-import { EMAIL } from '@/lib/site'
+import { EMAIL, PHONE, PHONE_E164 } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -247,6 +247,13 @@ export function Contact({ token }: { token: string }) {
                 {EMAIL}
               </a>
               <CopyButton value={EMAIL} label="Copy" />
+            </li>
+            <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Phone className="h-5 w-5 text-signal" aria-hidden="true" />
+              <a href={`tel:${PHONE_E164}`} className="font-medium text-falaq underline decoration-signal underline-offset-4">
+                {PHONE}
+              </a>
+              <CopyButton value={PHONE} label="Copy" />
             </li>
             <li className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-signal" aria-hidden="true" />
