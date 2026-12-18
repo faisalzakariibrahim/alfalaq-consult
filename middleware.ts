@@ -42,8 +42,27 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-nonce', nonce)
   requestHeaders.set('Content-Security-Policy', csp)
 
+  // Advertise machine-readable alternates to agents (RFC 8288).
+  const origin = siteUrl().origin
+  const linkHeader = [
+    `<${origin}/llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"`,
+    `<${origin}/api/markdown>; rel="alternate"; type="text/markdown"; title="Markdown"`,
+  ].join(', ')
+
+  // When an agent asks for Markdown on the homepage, serve the Markdown view.
+  const accept = request.headers.get('accept') ?? ''
+  if (request.nextUrl.pathname === '/' && accept.includes('text/markdown')) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/api/markdown'
+    const rewrite = NextResponse.rewrite(url)
+    rewrite.headers.set('Content-Security-Policy', csp)
+    rewrite.headers.set('Link', linkHeader)
+    return rewrite
+  }
+
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set('Content-Security-Policy', csp)
+  response.headers.set('Link', linkHeader)
   return response
 }
 

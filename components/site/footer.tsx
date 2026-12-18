@@ -44,9 +44,20 @@ export function Footer() {
         </div>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-sm">
           <span>© {new Date().getFullYear()} ALFALAQ CONSULT. All rights reserved.</span>
-          <Link href="/privacy" className="hover:text-white">
-            Privacy
-          </Link>
+          <nav className="flex flex-wrap items-center gap-5">
+            <Link href="/about" className="hover:text-white">
+              About
+            </Link>
+            <Link href="/#contact" className="hover:text-white">
+              Contact
+            </Link>
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

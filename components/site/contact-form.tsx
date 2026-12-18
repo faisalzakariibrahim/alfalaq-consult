@@ -122,8 +122,14 @@ export function ContactForm({ token }: { token: string }) {
     <form
       ref={formRef}
       onSubmit={onSubmit}
+      {...({
+        toolname: 'send_contact_message',
+        tooldescription: 'Send a message to Alfalaq Consult: name, email, company, service and project details.',
+      } as Record<string, string>)}
       className="relative grid gap-5 rounded-md bg-white p-7 shadow-[0_0_0_1px_hsl(var(--border)),0_30px_60px_-40px_rgba(6,42,24,.45)] sm:grid-cols-2 md:p-9"
     >
+      {/* Single-use token, exposed so in-browser agents (WebMCP) can submit too. */}
+      <input type="hidden" name="token" value={token} readOnly />
       <div className="grid content-start gap-2">
         <Label htmlFor="contact-name" className="text-falaq">
           Full name

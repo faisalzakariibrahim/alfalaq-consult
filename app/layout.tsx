@@ -120,6 +120,16 @@ const jsonLd = {
   },
 }
 
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${base.origin}/#website`,
+  url: base.origin,
+  name: SITE_NAME,
+  publisher: { '@id': `${base.origin}/#business` },
+  inLanguage: 'en-US',
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
@@ -138,6 +148,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           nonce={nonce}
           // JSON.stringify output with "<" escaped cannot break out of the script element.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd).replace(/</g, '\\u003c') }}
         />
         <Analytics />
       </body>
