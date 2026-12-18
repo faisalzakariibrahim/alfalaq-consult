@@ -72,6 +72,7 @@ const jsonLd = {
   telephone: PHONE_E164,
   logo: `${base.origin}/brand/logo-512.png`,
   image: `${base.origin}/brand/logo-512.png`,
+  sameAs: ['https://x.com/alfalaqconsult'],
   address: { '@type': 'PostalAddress', addressLocality: 'Bayonne', addressRegion: 'NJ', addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: 40.6687, longitude: -74.1143 },
   areaServed,
